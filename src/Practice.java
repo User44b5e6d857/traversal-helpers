@@ -1,4 +1,5 @@
 import java.util.Set;
+import java.util.HashSet;
 
 public class Practice {
 
@@ -18,7 +19,17 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperAllValues(root, values);
+        return values;
+    }
+
+    public static void helperAllValues(TreeNode current, Set<Integer> s)
+    {
+        if(current == null) return;
+        s.add(current.data);
+        helperAllValues(current.left, s);
+        helperAllValues(current.right, s);
     }
 
     /**
