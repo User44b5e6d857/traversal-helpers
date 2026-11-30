@@ -52,7 +52,22 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> values = new HashSet<>();
+        helperOneChildValues(root, values);
+        return values;
+    }
+
+    public static void helperOneChildValues(TreeNode current, Set<Integer> s)
+    {
+        if(current == null) return;
+
+        if(current.left != null && current.right == null || current.left == null && current.right != null)
+        {
+            s.add(current.data);
+        }    
+
+        helperOneChildValues(current.left, s);
+        helperOneChildValues(current.right, s);
     }
 
     /**
