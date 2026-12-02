@@ -1,6 +1,5 @@
 import java.util.Set;
 import java.util.HashSet;
-import java.util.TreeSet;
 
 public class Practice {
 
@@ -127,13 +126,27 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        
-
-        return false;
+        Set<Integer> values = new HashSet<>();
+        return helperHasRepeatedValue(root, values);
     }
 
-    public static void helperHasRepeatedValue()
+    public static boolean helperHasRepeatedValue(TreeNode current, Set<Integer> values)
     {
+        if(current == null) return false;
 
+        if(values.contains(current.data))
+        {
+            return true;
+        }
+
+        else
+        {
+            values.add(current.data);
+        }
+
+        boolean left = helperHasRepeatedValue(current.left, values);
+        boolean right = helperHasRepeatedValue(current.right, values);
+
+        return left || right;
     }
 }
