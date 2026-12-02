@@ -1,5 +1,6 @@
 import java.util.Set;
 import java.util.HashSet;
+import java.util.TreeSet;
 
 public class Practice {
 
@@ -90,7 +91,22 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> even = new HashSet<>();
+        helperCountUniqueEvens(root, even);
+        return even.size();
+    }
+
+    public static void helperCountUniqueEvens(TreeNode current, Set<Integer> even)
+    {
+        if(current == null) return;
+        
+        if(current.data % 2 == 0)
+        {
+            even.add(current.data);
+        }
+
+        helperCountUniqueEvens(current.left, even);
+        helperCountUniqueEvens(current.right, even);
     }
 
     /**
@@ -111,6 +127,13 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
+        
+
         return false;
+    }
+
+    public static void helperHasRepeatedValue()
+    {
+
     }
 }
